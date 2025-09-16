@@ -1,0 +1,40 @@
+função inserirNaArvoreAVL(no, chave):
+    se no é nulo:
+        retornar um novo nó com a chave
+
+    se chave < no.chave:
+        no.subarvoreEsquerda = inserirNaArvoreAVL(no.subarvoreEsquerda, chave)
+    senão se chave > no.chave:
+        no.subarvoreDireita = inserirNaArvoreAVL(no.subarvoreDireita, chave)
+    senão:
+        retornar no  // Chaves iguais não são permitidas
+
+    // 1. Atualiza a altura do nó ancestral
+    no.altura = 1 + max(altura(no.subarvoreEsquerda), altura(no.subarvoreDireita)) 
+
+    // 2. Calcula o fator de balanceamento para verificar se o nó ficou desbalanceado
+    fatorBalanceamento = altura(no.subarvoreEsquerda) - altura(no.subarvoreDireita)
+
+    // 3. Verifica os quatro casos de desbalanceamento
+
+    // Caso Esquerda-Esquerda (LL)
+    se fatorBalanceamento > 1 e chave < no.subarvoreEsquerda.chave:
+        retornar rotacaoParaDireita(no)
+
+    // Caso Direita-Direita (RR)
+    se fatorBalanceamento < -1 e chave > no.subarvoreDireita.chave:
+        retornar rotacaoParaEsquerda(no)
+
+    // Caso Esquerda-Direita (LR) 
+    se fatorBalanceamento > 1 e chave > no.subarvoreEsquerda.chave: 
+        no.subarvoreEsquerda = rotacaoParaEsquerda(no.subarvoreEsquerda) 
+        retornar rotacaoParaDireita(no) 
+
+    // Caso Direita-Esquerda (RL)
+    se fatorBalanceamento < -1 e chave < no.subarvoreDireita.chave:
+        no.subarvoreDireita = rotacaoParaDireita(no.subarvoreDireita)
+        retornar rotacaoParaEsquerda(no)
+
+    // Retorna o nó (sem alterações de balanceamento)
+    retornar no
+fim da função
